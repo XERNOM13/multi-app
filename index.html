@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multifunctional Web App</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts: Inter (UI) + Merriweather (Headings) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container-fluid">
+        <header class="text-center py-4">
+            <h1 class="text-purple">Multifunctional Web App</h1>
+            <p class="text-muted">Converter, Academic, & Motivation Tools</p>
+        </header>
+
+        <!-- Navigation Tabs for SPA -->
+        <nav>
+            <div class="nav nav-tabs justify-content-center" id="nav-tab" role="tablist">
+                <button class="nav-link active" id="converter-tab" data-bs-toggle="tab" data-bs-target="#converter" type="button" role="tab" aria-controls="converter" aria-selected="true">File Converter</button>
+                <button class="nav-link" id="grade-tab" data-bs-toggle="tab" data-bs-target="#grade" type="button" role="tab" aria-controls="grade" aria-selected="false">Grade Predictor</button>
+                <button class="nav-link" id="motivation-tab" data-bs-toggle="tab" data-bs-target="#motivation" type="button" role="tab" aria-controls="motivation" aria-selected="false">Motivation & Clock</button>
+            </div>
+        </nav>
+
+        <!-- Tab Content -->
+        <div class="tab-content mt-4" id="nav-tabContent">
+            <!-- File Converter Tab -->
+            <div class="tab-pane fade show active" id="converter" role="tabpanel" aria-labelledby="converter-tab">
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
+                        <h3 class="text-purple">File Converter</h3>
+                        <p>Drag and drop files to convert (PDF to Word, Word to PDF, JPG to PDF/Word).</p>
+                        <div class="converter-area border border-purple rounded p-4 text-center" id="converterArea">
+                            <p>Drop files here or click to select</p>
+                            <input type="file" id="fileInput" multiple style="display: none;">
+                        </div>
+                        <div class="mt-3">
+                            <button class="btn btn-purple" id="convertBtn">Convert</button>
+                        </div>
+                        <div id="converterResult" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grade Predictor Tab -->
+            <div class="tab-pane fade" id="grade" role="tabpanel" aria-labelledby="grade-tab">
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
+                        <h3 class="text-purple">IPK Predictor</h3>
+                        <p class="text-muted">Masukkan nilai akhir setiap mata kuliah (huruf), SKS, dan data IPK saat ini (opsional) untuk mendapatkan prediksi IPK akhir.</p>
+                        <form id="gradeForm">
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Current total SKS (sudah ditempuh)</label>
+                                    <input type="number" id="currentSks" class="form-control" min="0" value="0">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Current IPK</label>
+                                    <input type="number" step="0.01" id="currentIpk" class="form-control" min="0" max="4" value="0">
+                                </div>
+                            </div>
+
+                            <div id="courses">
+                                <div class="course-row mb-3">
+                                    <div class="row g-2 align-items-center">
+                                        <div class="col-md-5">
+                                            <input type="text" class="form-control" placeholder="Nama Mata Kuliah" required>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <input type="number" class="form-control" placeholder="SKS" min="1" value="3" required>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <select class="form-select" required>
+                                                <option value="A">A</option>
+                                                <option value="B">B</option>
+                                                <option value="C">C</option>
+                                                <option value="D">D</option>
+                                                <option value="E">E</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <button type="button" class="btn btn-danger remove-course">Remove</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <button type="button" class="btn btn-purple" id="addCourse">Add Course</button>
+                                <button type="submit" class="btn btn-success ms-2">Calculate IPK</button>
+                            </div>
+                        </form>
+                        <div id="gradeResult" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Motivation & Clock Tab -->
+            <div class="tab-pane fade" id="motivation" role="tabpanel" aria-labelledby="motivation-tab">
+                <div class="row justify-content-center">
+                    <div class="col-md-8 text-center">
+                        <h3 class="text-purple">Motivation & Real-Time Clock</h3>
+                        <div class="clock-display bg-light p-4 rounded">
+                            <h4 id="currentTime"></h4>
+                            <p id="currentDate"></p>
+                        </div>
+                        <div class="motivation-quote mt-4">
+                            <blockquote class="blockquote">
+                                <p id="motivationText"></p>
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
